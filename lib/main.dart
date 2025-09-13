@@ -11,6 +11,7 @@ import 'package:proivdercourse/utils/routes/routes_name.dart';
 import 'package:proivdercourse/view/home_screen.dart';
 import 'package:proivdercourse/view/login_screen.dart';
 import 'package:proivdercourse/view_model/auth_view_model.dart';
+import 'package:proivdercourse/view_model/user_view_model.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -31,6 +32,7 @@ class MyApp extends StatelessWidget {
           ChangeNotifierProvider(create: (_)=>ThemeChangerProvider()),
           ChangeNotifierProvider(create: (_)=>AuthProvider()),
           ChangeNotifierProvider(create: (_)=>AuthViewModel()),
+          ChangeNotifierProvider(create: (_)=>UserViewModel()),
         ],
         child:Builder(builder: (BuildContext context){
           final themeChanger=Provider.of<ThemeChangerProvider>(context);
@@ -55,7 +57,7 @@ class MyApp extends StatelessWidget {
                   color: Colors.yellow,
                 )
               ),
-              initialRoute: RoutesName.login,
+              initialRoute: RoutesName.splashView,
             onGenerateRoute: Routes.generateRoute,
           );
         }),

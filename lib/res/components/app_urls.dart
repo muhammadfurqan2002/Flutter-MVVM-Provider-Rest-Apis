@@ -1,5 +1,5 @@
 class AppUrl{
-  static var baseUlr='https://reqres.in';
-  static var loginUrl= baseUlr+"/api/login";
-  static var registerUrl= baseUlr+"/api/register";
+  static var baseUlr='http://192.168.1.5:5000/api/auth';
+  static var loginUrl= baseUlr+"/login";
+  static var registerUrl= baseUlr+"/signup";
 }

@@ -16,6 +16,7 @@ class AuthRepository{
  Future<dynamic> registerApi(dynamic data)async{
    try{
      dynamic res=await _apiServices.getPostApiResponse(AppUrl.registerUrl,data );
+     print(res.toString());
      return res;
    }catch(e){
      throw e;

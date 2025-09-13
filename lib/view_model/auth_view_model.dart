@@ -3,6 +3,10 @@ import 'package:flutter/foundation.dart';
 import 'package:proivdercourse/repositories/auth_repo.dart';
 import 'package:proivdercourse/utils/routes/routes_name.dart';
 import 'package:proivdercourse/utils/utils.dart';
+import 'package:proivdercourse/view_model/user_view_model.dart';
+import 'package:provider/provider.dart';
+
+import '../model/user_model.dart';
 
 class AuthViewModel with ChangeNotifier{
   final _myRepo=AuthRepository();
@@ -19,10 +23,20 @@ class AuthViewModel with ChangeNotifier{
   Future<void> loginApi(dynamic data,BuildContext context)async{
 
     setLoading(true);
-    _myRepo.loginApi(data).then((val){
+    _myRepo.loginApi(data).then((val) async {
 
       setLoading(false);
+
       Utils().toastMessage("Login successful");
+
+      // Convert response into UserModel (make sure you have fromJson)
+        final user = UserModel.fromJson(val);
+
+        // Save to SharedPreferences
+        final userVM = Provider.of<UserViewModel>(context, listen: false);
+
+        await userVM.saveUser(user);
+
       if(kDebugMode){
         print(val.toString());
       }

@@ -11,7 +11,7 @@ class NetworkApiService extends BaseApiServices{
   Future getGetApiResponse(String url) async{
     dynamic responseJson;
     try{
-      final res=await http.get(Uri.parse(url)).timeout(Duration(seconds: 10));
+      final res=await http.get(Uri.parse(url),).timeout(Duration(seconds: 10));
       responseJson=returnResponse(res);
     }on SocketException{
       throw FetchDataException("No Internet Exception");
@@ -23,7 +23,11 @@ class NetworkApiService extends BaseApiServices{
   Future getPostApiResponse(String url,dynamic data)async{
     dynamic responseJson;
     try{
-      final res=await http.post(Uri.parse(url),body:data).timeout(Duration(seconds: 10));
+      final res=await http.post(Uri.parse(url),body:jsonEncode(data),
+        headers: {
+          'Content-Type': 'application/json', // 👈 tell server it’s JSON
+        },
+      ).timeout(Duration(seconds: 10));
       responseJson=returnResponse(res);
     }on SocketException{
         throw FetchDataException("Not Internet Exception");
