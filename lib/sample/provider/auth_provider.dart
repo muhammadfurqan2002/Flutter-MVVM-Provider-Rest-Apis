@@ -1,0 +1,35 @@
+import 'package:flutter/cupertino.dart';
+import "package:http/http.dart" as http;
+
+class AuthProvider extends ChangeNotifier{
+
+  bool _loading=false;
+
+  bool get loading =>_loading;
+
+  setLoading(bool value){
+    _loading=value;
+    notifyListeners();
+  }
+
+  void login(String email,String password)async{
+    setLoading(true);
+    try{
+      final res=await http.post(Uri.parse("https://reqres.in/api/login"),body: {
+        'email':email,
+        'password':password,
+        'username':"reqres.in"
+      });
+      if(res.statusCode==200){
+        print("Successfull");
+        setLoading(false);
+      }else{
+        print("Failed");
+        setLoading(false);
+      }
+    }catch(e){
+      print(e.toString());
+      setLoading(false);
+    }
+  }
+}
